@@ -53,7 +53,7 @@ window.siteData = {
       {label:"Beyond Code", items:["Human-Computer Interaction","Public Relations","Live Commentary","Music Production","Video Production"]}
     ],
     liveSignals:{
-      currentlyListening:"Around the World · Red Hot Chili Peppers",
+      currentlyListening:"teeth (you) · re6ce",
       listeningLabel:"last played",
       recentlyWatched:"The Mosquito Bowl · ★★★½",
       currentlyInto:"Human behavior systems, interactive storytelling, and audio tooling"
