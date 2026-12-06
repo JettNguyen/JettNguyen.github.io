@@ -53,8 +53,8 @@ window.siteData = {
       {label:"Beyond Code", items:["Human-Computer Interaction","Public Relations","Live Commentary","Music Production","Video Production"]}
     ],
     liveSignals:{
-      currentlyListening:"Don’t Break My Heart · The Weeknd",
-      listeningLabel:"last played",
+      currentlyListening:"Epilogue · Justin Hurwitz",
+      listeningLabel:"listening",
       recentlyWatched:"The Mosquito Bowl · ★★★½",
       currentlyInto:"Human behavior systems, interactive storytelling, and audio tooling"
     },
