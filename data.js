@@ -53,7 +53,7 @@ window.siteData = {
       {label:"Beyond Code", items:["Human-Computer Interaction","Public Relations","Live Commentary","Music Production","Video Production"]}
     ],
     liveSignals:{
-      currentlyListening:"At the Hotel (feat. Lil Uzi Vert & Young Jordan) · Gunna, Lil Uzi Vert, Young Jordan",
+      currentlyListening:"XO / The Host · The Weeknd",
       listeningLabel:"last played",
       recentlyWatched:"The Mosquito Bowl · ★★★½",
       currentlyInto:"Human behavior systems, interactive storytelling, and audio tooling"
