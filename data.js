@@ -163,6 +163,24 @@ window.siteData = {
       {title:"Why My Business Agent Drafted a Fake Client Plan",date:"2026-06-30",url:"https://otianai.com/blog/agent-hallucination-context/",excerpt:"The agent came back almost immediately. Professional tone, clear structure, specific-sounding deliverables. It looked great. The action plan it wrote wasn't for that client."}
     ]
   },
+  standards:{
+    // Public threads on the open standards for AI agents (December 17, 2026). Every link goes to
+    // the comment or changelog entry that shows the credit, so a reader can check it. Proposals and
+    // drafts are labeled as such; only the PS384 change is in a published version.
+    title:"Agent standards",
+    sub:"I'm a contributor to the Personal Agent Protocol (PAP) and two other open standards for AI agents, speaking for agents that run on the owner's own computer. Each line links to the public record.",
+    url:"https://github.com/personal-agent-protocol/personal-agent-protocol/issues?q=involves%3AJettNguyen",
+    urlLabel:"My PAP threads",
+    items:[
+      {title:"Assertion sign-in (PAP issue 139, a draft)",date:"2026-12-15",url:"https://github.com/personal-agent-protocol/personal-agent-protocol/issues/139#issuecomment-7721429083",excerpt:"Both things I asked for are in the draft: a company that offers it must still offer ordinary sign-in, and the draft says what the issuer learns about where people sign in."},
+      {title:"One-time sign-in codes (PAP pull request 131)",date:"2026-12-14",url:"https://github.com/personal-agent-protocol/personal-agent-protocol/pull/131#issuecomment-7715322598",excerpt:"The rule on where a code can go was written following my comment. Merged into the 1.1 draft on December 16."},
+      {title:"Sealed push notifications (PAP issue 22, a proposal)",date:"2026-12-04",url:"https://github.com/personal-agent-protocol/personal-agent-protocol/issues/22#issuecomment-7422820168",excerpt:"The proposal now requires encrypting each notification, so a server passing it along can't read it. Its author names me among the four people who asked."},
+      {title:"Per-install keys (PAP issue 114, a proposal)",date:"2026-11-26",url:"https://github.com/personal-agent-protocol/personal-agent-protocol/issues/114#issuecomment-7198716952",excerpt:"The proposal lists my idea, a publisher statement that can be blind-signed, among the work it builds on."},
+      {title:"Not presuming how agents register (UCP pull request 985)",date:"2026-11-16",url:"https://github.com/Universal-Commerce-Protocol/ucp/pull/985#issuecomment-6925028541",excerpt:"Backed the change for small teams: a desktop app can't keep a client secret or sign up separately with every business. Merged November 30."},
+      {title:"A page's own approval step (WebMCP issue 288)",date:"2026-11-16",url:"https://github.com/webmachinelearning/webmcp/issues/288#issuecomment-6924912528",excerpt:"From building one: an agent that drives its own Chrome window is the case the thread says a page can't detect."},
+      {title:"PS384 required in PAP 1.0",date:"2026-11-13",url:"https://personalagentprotocol.org/docs/changelog#v1-0-ps384-required",excerpt:"From issue 42, which I opened on agents that run on the owner's own computer. Companies must now accept the signature type those agents use for blind signing."}
+    ]
+  },
   projects:{
     sectionLabel:"selected work",
     sectionTitle:["Projects."],

@@ -310,6 +310,8 @@ PAGES[''] = () => {
       <ol class="career-timeline">${jobs.map((j, i) => `<li data-reveal style="--i:${i}">${j.logo ? `<img src="${j.logo}" alt="" loading="lazy">` : ''}<div><h3>${j.url ? `<a href="${j.url}" target="_blank" rel="noopener">${esc(j.title)} ↗</a>` : esc(j.title)}</h3><p>${esc(j.subtitle)}</p></div><span class="mono">${esc(j.date)}</span></li>`).join('')}</ol>
     </section>
 
+    ${D.standards?.items?.length ? `<section class="section wrap" id="standards"><header class="section-head" data-reveal><h2>${esc(D.standards.title)}</h2>${D.standards.sub ? `<p class="head-sub">${esc(D.standards.sub)}</p>` : ''}<a class="arrow-link" href="${D.standards.url}" target="_blank" rel="noopener">${esc(D.standards.urlLabel)}</a></header><ol class="writing">${writingRows(D.standards.items)}</ol></section>` : ''}
+
     ${D.writing?.items?.length ? `<section class="section wrap" id="writing"><header class="section-head" data-reveal><h2>Notes from building</h2><a class="arrow-link" href="${D.writing.url}" target="_blank" rel="noopener">The blog</a></header><ol class="writing">${writingRows(D.writing.items.slice(0, 3), true)}</ol></section>` : ''}
   `);
 };
