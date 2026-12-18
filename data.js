@@ -53,8 +53,8 @@ window.siteData = {
       {label:"Beyond Code", items:["Human-Computer Interaction","Public Relations","Live Commentary","Music Production","Video Production"]}
     ],
     liveSignals:{
-      currentlyListening:"Every Breath You Take - Remastered 2023 · The Police",
-      listeningLabel:"last played",
+      currentlyListening:"Shorty (Got Her Eyes on Me) · Donell Jones",
+      listeningLabel:"listening",
       recentlyWatched:"The Mosquito Bowl · ★★★½",
       currentlyInto:"Human behavior systems, interactive storytelling, and audio tooling"
     },
