@@ -53,7 +53,7 @@ window.siteData = {
       {label:"Beyond Code", items:["Human-Computer Interaction","Public Relations","Live Commentary","Music Production","Video Production"]}
     ],
     liveSignals:{
-      currentlyListening:"Fire Away (with Kid Harpoon) · Skrillex, Kid Harpoon",
+      currentlyListening:"This Headache Crazzzy · SyWavy",
       listeningLabel:"last played",
       recentlyWatched:"The Mosquito Bowl · ★★★½",
       currentlyInto:"Human behavior systems, interactive storytelling, and audio tooling"
