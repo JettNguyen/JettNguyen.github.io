@@ -53,7 +53,7 @@ window.siteData = {
       {label:"Beyond Code", items:["Human-Computer Interaction","Public Relations","Live Commentary","Music Production","Video Production"]}
     ],
     liveSignals:{
-      currentlyListening:"Hawaiian Link · Richard Myhill",
+      currentlyListening:"No More (feat. Travis Scott, Kodak Black & 21 Savage) · Metro Boomin, Travis Scott, Kodak Black, 21 Savage",
       listeningLabel:"last played",
       recentlyWatched:"The Mosquito Bowl · ★★★½",
       currentlyInto:"Human behavior systems, interactive storytelling, and audio tooling"
