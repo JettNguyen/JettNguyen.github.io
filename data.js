@@ -55,7 +55,7 @@ window.siteData = {
     liveSignals:{
       currentlyListening:"Brudda · Skrilla",
       listeningLabel:"last played",
-      recentlyWatched:"The Mosquito Bowl · ★★★½",
+      recentlyWatched:"Deck the Halls · ★★½",
       currentlyInto:"Human behavior systems, interactive storytelling, and audio tooling"
     },
     interestSections:[
