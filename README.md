@@ -14,8 +14,10 @@ Personal portfolio site for projects, coursework, reports, presentations, and re
   and skills. Shelf captions stay short; opening an image shows its full note. Links such as `#/about/vintage`
   jump directly to a collection. The home page shows the three most recent posts.
 - `#/resume` is the résumé, and printing it makes `assets/Jett_Nguyen_Resume_2026.pdf`: one traditional page, single
-  column, no logos. A pick or activity marked `print:false` in `data.js` shows on the page and stays off the PDF, so
-  check that the print still fits one page after adding anything.
+  column, no logos. Paper gets its own plain markup (`resumeSheet` in `app.js`), so hiring software reads each title,
+  company, date, and bullet in order. A pick, an activity, or a single role marked `print:false` in `data.js` shows on
+  the page and stays off the PDF. After adding anything, check that the print still fits one page and that its text
+  copies out in order.
 - `#/archive` holds presentations and coursework by semester. The old `#projects`, `#about`, and similar hashes still resolve.
 - Light paper by default, warm dark when the system asks for it, and a toggle in the header that remembers the choice.
 

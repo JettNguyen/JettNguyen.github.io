@@ -522,19 +522,22 @@ function piece(it, isTee, i) {
 }
 
 // The résumé, rendered from the same data as everything else so the two can
-// never drift. The PDF in assets is this page printed.
+// never drift. The PDF in assets is this page printed: paper gets resumeSheet,
+// the screen gets the rest.
 PAGES.resume = () => {
   const xp = D.experience, r = xp.resume || {}, c = D.contact;
   const lines = ['Email', 'GitHub', 'LinkedIn']
     .map(l => c.links.find(x => x.label === l)).filter(Boolean)
     .concat([{ label: 'Site', handle: 'jettnguyen.github.io', href: 'https://jettnguyen.github.io/' }]);
-  // A pick or activity with print:false stays on this page and off the one-page PDF.
-  const picks = (r.picks || []).map(k => { const p = bySlug(k.slug); return p && { ...p, note: k.note, print: k.print }; }).filter(Boolean);
+  const picks = (r.picks || []).map(k => {
+    const p = bySlug(k.slug);
+    return p && { ...p, note: k.note, print: k.print, role: k.role || `${originOf(p)}, ${teamOf(p).toLowerCase()}`, stack: k.stack || (p.techStack || []).slice(0, 5) };
+  }).filter(Boolean);
   const points = a => a?.length ? `<ul class="rs-points">${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
   const head = (title, aside) => `<h2 class="rs-h">${title}${aside ? `<span>${aside}</span>` : ''}</h2>`;
 
-  const row = ({ logo, title, date, org, body, tint, print }) => `
-    <article class="rs-item${print === false ? ' off-print' : ''}"${tint ? ` style="--tint:${tint}"` : ''}>
+  const row = ({ logo, title, date, org, body, tint }) => `
+    <article class="rs-item"${tint ? ` style="--tint:${tint}"` : ''}>
       ${logo ? `<img class="rs-logo" src="${logo}" alt="" loading="lazy">` : '<span class="rs-logo blank"></span>'}
       <div class="rs-body">
         <div class="rs-top"><h3>${title}</h3><span class="rs-date">${esc(date)}</span></div>
@@ -544,17 +547,18 @@ PAGES.resume = () => {
     </article>`;
 
   return frag(`
-    <section class="wrap resume">
+    ${resumeSheet({ xp, r, lines, picks })}
+    <section class="wrap resume off-print">
       <header class="page-head resume-head">
         <div class="resume-intro">
-          <h1><span class="on-print">${esc(D.meta.name)}</span><span class="off-print">Résumé</span></h1>
+          <h1>Résumé</h1>
           <p class="lede">${esc(r.statement || '')}</p>
         </div>
         <div class="resume-aside panel">
           <ul class="resume-contact">
             ${lines.map(l => `<li><span>${esc(l.label)}</span><a href="${l.href}"${l.href.startsWith('mailto') ? '' : ' target="_blank" rel="noopener"'}>${esc(l.handle)}</a></li>`).join('')}
           </ul>
-          ${xp.resumePdf ? `<a class="resume-dl off-print" href="${xp.resumePdf}" download>Download the PDF</a>` : ''}
+          ${xp.resumePdf ? `<a class="resume-dl" href="${xp.resumePdf}" download>Download the PDF</a>` : ''}
         </div>
       </header>
 
@@ -572,10 +576,10 @@ PAGES.resume = () => {
           <section class="rs" data-reveal>
             ${head('Selected projects', `<a href="#/work">all ${word(projects.length)}</a>`)}
             ${picks.map(p => row({
-              logo: p.logo, tint: p.tint, print: p.print,
+              logo: p.logo, tint: p.tint,
               title: `<a href="#/project/${p.slug}">${esc(p.title)}</a>${p.appStoreUrl ? '<span class="rs-flag">App Store</span>' : ''}`,
               date: `${year(p)}${ongoing(p) ? ' - Present' : ''}`,
-              org: `${originOf(p)}, ${teamOf(p).toLowerCase()} &middot; ${(p.techStack || []).slice(0, 5).map(esc).join(', ')}`,
+              org: `${esc(p.role)} &middot; ${p.stack.map(esc).join(', ')}`,
               body: `<ul class="rs-points"><li>${esc(p.note)}</li></ul>`,
             })).join('')}
           </section>
@@ -601,22 +605,59 @@ PAGES.resume = () => {
           <section class="rs panel" data-reveal>
             ${head('Activities')}
             ${r.activities.map(a => `
-              <div class="rs-act${a.print === false ? ' off-print' : ''}">
+              <div class="rs-act">
                 <div class="rs-act-org">${esc(a.org)}<span>${esc(a.place)}</span></div>
                 <ul>${a.roles.map(x => `<li><span class="t">${esc(x.title)}</span>${x.date ? `<span class="m">${esc(x.date)}</span>` : ''}<span class="n">${esc(x.note)}</span></li>`).join('')}</ul>
               </div>`).join('')}
-          </section>` : ''}
-
-          ${r.certifications?.length ? `
-          <section class="rs panel" data-reveal>
-            ${head('Certifications')}
-            <ul class="rs-certs">${r.certifications.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
           </section>` : ''}
         </aside>
       </div>
     </section>
   `);
 };
+
+// The paper résumé: one column of plain blocks, each line in reading order (title,
+// company, date, then its bullets). Hiring software reads a PDF's text in the order
+// it was drawn, and grid or positioned lines once left every employer blank.
+function resumeSheet({ xp, r, lines, picks }) {
+  const kept = a => (a || []).filter(x => x.print !== false);
+  const link = (href, text) => `<a href="${href}">${text}</a>`;
+  const list = a => a?.length ? `<ul>${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
+  const entry = (title, rest, date, body) => `
+      <div class="sh-item">
+        <div class="sh-top"><h3>${title}<span>${rest}</span></h3> <time>${esc(date)}</time></div>
+        ${body}
+      </div>`;
+  // Full addresses, so the links in the PDF still work away from this page.
+  const site = 'https://jettnguyen.github.io/';
+  return `
+    <article class="sheet on-print">
+      <header>
+        <h1>${esc(D.meta.name)}</h1>
+        <p class="sh-contact">${[esc(r.location || ''), ...lines.map(l => link(l.href, esc(l.handle)))].filter(Boolean).join(' <i>|</i> ')}</p>
+        <p class="sh-lede">${esc(r.statement || '')}</p>
+      </header>
+
+      <h2>Experience</h2>
+      ${xp.jobs.map(j => entry(esc(j.role), `, ${j.url ? link(j.url, esc(j.company)) : esc(j.company)}`, j.date, list(j.resumePoints))).join('')}
+
+      <h2>Projects</h2>
+      ${kept(picks).map(p => entry(
+        link(`${site}#/project/${p.slug}`, esc(p.title)),
+        ` | ${esc(p.role)} | ${p.stack.map(esc).join(', ')}${p.appStoreUrl ? ` | ${link(p.appStoreUrl, 'App Store')}` : ''}`,
+        `${year(p)}${ongoing(p) ? ' - Present' : ''}`,
+        `<p>${esc(p.note)}</p>`)).join('')}
+
+      <h2>Education</h2>
+      ${entry(esc(xp.education.degree), `, ${esc(xp.education.institution)}`, xp.education.dates, list(xp.education.resumePoints))}
+
+      <h2>Skills</h2>
+      ${(D.about.skillGroups || []).map(g => `<p class="sh-line"><b>${esc(g.label)}:</b> ${g.items.map(esc).join(', ')}</p>`).join('')}
+
+      <h2>Activities</h2>
+      ${kept(r.activities).map(a => `<p class="sh-line"><b>${esc(a.org)}:</b> ${kept(a.roles).map(x => esc(x.title) + (x.date ? ` (${esc(x.date)})` : '')).join('; ')}</p>`).join('')}
+    </article>`;
+}
 
 PAGES.archive = () => {
   const P = D.presentations, CW = D.coursework;
