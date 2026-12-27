@@ -612,7 +612,7 @@ strong { font-weight: 600; }
 @font-face { font-family: 'Sheet Serif'; font-style: italic; src: url(assets/fonts/instrument-serif-italic.woff2) format('woff2'); }
 @font-face { font-family: 'Sheet Mono'; src: url(assets/fonts/ibm-plex-mono.woff2) format('woff2'); }
 @media print {
-  @page { size: letter; margin: 0.46in 0.55in 0.36in; }
+  @page { size: letter; margin: 0.42in 0.55in 0.36in; }
   /* beats both dark-theme selectors, so a printed page is always on paper */
   :root, :root[data-theme="dark"], :root:not([data-theme="light"]) {
     --paper: #fff; --paper-2: #fff; --paper-3: #fff;
@@ -630,33 +630,31 @@ strong { font-weight: 600; }
   a { color: inherit; }
 
   /* One page in the site's type: Serif for names, Sans for reading, Mono for dates and
-     tools. The section names hang in a left margin so the lines stay short enough to read.
+     tools. Section names sit above their content, so the text starts at the page margin.
      Everything sits in reading order for software that parses the PDF, and ligatures are
      off so "Officer" is seven letters and not one ffi glyph. */
-  .sheet { font: 400 8.75pt/1.4 'Sheet Sans', Helvetica, Arial, sans-serif; color: var(--ink-2); }
+  .sheet { font: 400 8.75pt/1.36 'Sheet Sans', Helvetica, Arial, sans-serif; color: var(--ink-2); }
   /* !important because every `font` shorthand below turns ligatures back on */
   .sheet, .sheet * { font-variant-ligatures: none !important; }
-  .sheet h1 { font: 400 47pt/0.88 'Sheet Serif', Georgia, serif; letter-spacing: -0.022em; color: var(--ink); margin-left: -2pt; }
-  .sh-tag { margin-top: 9pt; font: italic 400 16.5pt/1.1 'Sheet Serif', Georgia, serif; color: var(--accent); }
+  .sheet h1 { font: 400 44pt/0.88 'Sheet Serif', Georgia, serif; letter-spacing: -0.022em; color: var(--ink); margin-left: -2pt; }
+  .sh-tag { margin-top: 7pt; font: italic 400 16pt/1.1 'Sheet Serif', Georgia, serif; color: var(--accent); }
   .sh-lede { margin-top: 5pt; font-size: 9.2pt; }
-  .sh-contact { display: flex; justify-content: space-between; margin-top: 9pt; padding-block: 5pt 6pt; border-top: 0.75pt solid var(--ink); font: 400 7.1pt/1.3 'Sheet Mono', Menlo, monospace; color: var(--ink); }
-  .sheet section { display: grid; grid-template-columns: 68pt minmax(0, 1fr); column-gap: 12pt; padding: 0; }
-  .sh-body { margin-top: 5pt; padding-block: 6.5pt 2pt; border-top: 0.5pt solid var(--rule-2); }
-  /* level with the rule and not the first title, or a parser reads the two as one line */
-  .sheet h2 { font: 400 15pt/0.8 'Sheet Serif', Georgia, serif; color: var(--accent); }
-  .sh-item + .sh-item { margin-top: 6.5pt; }
+  .sh-contact { display: flex; justify-content: space-between; margin-top: 7pt; padding-block: 4.5pt 4pt; border-top: 0.75pt solid var(--ink); font: 400 7.1pt/1.3 'Sheet Mono', Menlo, monospace; color: var(--ink); }
+  .sheet section { padding: 0; margin-top: 6pt; }
+  .sheet h2 { display: flex; align-items: center; gap: 8pt; font: 400 16pt/0.95 'Sheet Serif', Georgia, serif; color: var(--accent); }
+  .sheet h2::after { content: ''; flex: 1; border-top: 0.5pt solid var(--rule-2); }
+  .sh-body { padding-top: 2pt; }
+  .sh-item + .sh-item { margin-top: 4.5pt; }
   .sh-top { display: flex; align-items: baseline; gap: 6pt; }
   .sheet h3 { font: 600 9.6pt/1.3 'Sheet Sans', Helvetica, sans-serif; color: var(--ink); }
-  /* each app's icon hangs in the margin, so the names still line up */
-  .sheet h3 img { display: inline-block; width: 13pt; height: 13pt; margin: -4pt 6pt -4pt -19pt; border-radius: 3pt; object-fit: cover; vertical-align: -1.6pt; }
+  .sheet h3 img { display: inline-block; width: 12pt; height: 12pt; margin: -4pt 5pt -4pt 0; border-radius: 2.8pt; object-fit: cover; vertical-align: 1.4pt; }
   .sh-org { font: italic 400 11pt/1.1 'Sheet Serif', Georgia, serif; color: var(--ink-2); }
   .sh-stack { font: 400 6.9pt/1.3 'Sheet Mono', Menlo, monospace; color: var(--muted); }
   .sheet time { flex: none; margin-left: auto; font: 400 7.1pt/1.3 'Sheet Mono', Menlo, monospace; color: var(--muted); }
   .sheet ul { margin-top: 1.5pt; padding-left: 9pt; list-style: disc outside; }
   .sheet li::marker { color: var(--accent); font-size: 0.75em; }
-  .sh-line b { display: inline-block; font-weight: 600; color: var(--ink); }
-  .sh-skill b { width: 88pt; }
-  .sh-line:not(.sh-skill) b { margin-right: 4pt; }
+  .sh-line { display: flex; align-items: baseline; }
+  .sh-line b { flex: none; width: 98pt; font-weight: 600; color: var(--ink); }
 }
 
 /* ---------- project page ---------- */

@@ -618,9 +618,9 @@ PAGES.resume = () => {
   `);
 };
 
-// The paper résumé, set in the site's own type. Section names hang in a left margin
-// and everything else runs down one column, written in reading order (title, company,
-// date, then its bullets). Hiring software reads a PDF's text in the order it was
+// The paper résumé, set in the site's own type. Everything runs down one column from
+// the left margin, written in reading order (section, title, company, date, then its
+// bullets). Hiring software reads a PDF's text in the order it was
 // drawn, and reordered grid cells or positioned lines once left every employer blank.
 function resumeSheet({ xp, r, lines, picks }) {
   const kept = a => (a || []).filter(x => x.print !== false);
@@ -644,7 +644,7 @@ function resumeSheet({ xp, r, lines, picks }) {
       </header>
       ${sec('Experience', xp.jobs.map(j => entry({
         title: esc(j.role), org: j.url ? link(j.url, esc(j.company)) : esc(j.company),
-        date: j.date, body: list(j.resumePoints),
+        date: j.date, body: j.printPoints === false ? '' : list(j.resumePoints),
       })).join(''))}
       ${sec('Projects', kept(picks).map(p => entry({
         title: `${p.logo ? `<img src="${p.logo}" alt="">` : ''}${link(`${site}#/project/${p.slug}`, esc(p.title))}`,
@@ -655,8 +655,8 @@ function resumeSheet({ xp, r, lines, picks }) {
         title: esc(xp.education.degree), org: esc(xp.education.institution),
         date: xp.education.dates, body: list(xp.education.resumePoints),
       }))}
-      ${sec('Skills', (D.about.skillGroups || []).map(g => `<p class="sh-line sh-skill"><b>${esc(g.label)}</b> ${g.items.map(esc).join(', ')}</p>`).join(''))}
-      ${sec('Activities', kept(r.activities).map(a => `<p class="sh-line"><b>${esc(a.org)}</b> ${kept(a.roles).map(x => esc(x.title) + (x.date ? ` (${esc(x.date)})` : '')).join(', ')}</p>`).join(''))}
+      ${sec('Skills', kept(D.about.skillGroups).map(g => `<p class="sh-line"><b>${esc(g.label)}</b> <span>${g.items.map(esc).join(', ')}</span></p>`).join(''))}
+      ${sec('Activities', kept(r.activities).flatMap(a => kept(a.roles)).map(x => `<p class="sh-line"><b>${esc(x.title)}</b> <span>${esc(x.print || x.note)}</span> ${x.date ? `<time>${esc(x.date)}</time>` : ''}</p>`).join(''))}
     </article>`;
 }
 
