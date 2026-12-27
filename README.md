@@ -10,6 +10,8 @@ Personal portfolio site for projects, coursework, reports, presentations, and re
   Filters group all entries into agents, apps, games, and other work. Child entries link to their parent.
 - `#/project/<slug>` shows a short summary, tools, links, screenshots, the idea, and the result. The longer
   overview, process, and reflection sit under “Behind the build.” User studies stay visible.
+- `/studioflow/` and `/slate-island/` are plain links to those project pages, for LinkedIn and other sites that drop
+  everything after a `#`. Each holds its own title and picture (`assets/og-<slug>.jpg`), then opens the project page.
 - `#/about` carries expandable bio sections, music, film, vintage clothing, and objects shelves, plus writing
   and skills. Shelf captions stay short; opening an image shows its full note. Links such as `#/about/vintage`
   jump directly to a collection. The home page shows the three most recent posts.
