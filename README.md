@@ -13,11 +13,12 @@ Personal portfolio site for projects, coursework, reports, presentations, and re
 - `#/about` carries expandable bio sections, music, film, vintage clothing, and objects shelves, plus writing
   and skills. Shelf captions stay short; opening an image shows its full note. Links such as `#/about/vintage`
   jump directly to a collection. The home page shows the three most recent posts.
-- `#/resume` is the résumé, and printing it makes `assets/Jett_Nguyen_Resume_2026.pdf`: one traditional page, single
-  column, no logos. Paper gets its own plain markup (`resumeSheet` in `app.js`), so hiring software reads each title,
-  company, date, and bullet in order. A pick, an activity, or a single role marked `print:false` in `data.js` shows on
-  the page and stays off the PDF. After adding anything, check that the print still fits one page and that its text
-  copies out in order.
+- `#/resume` is the résumé, and printing it makes `assets/Jett_Nguyen_Resume_2026.pdf`: one page in the site's
+  own type, with the section names in the left margin. Paper gets its own plain markup (`resumeSheet` in `app.js`), so
+  hiring software reads each title, company, date, and bullet in order. Its fonts are the small files in `assets/fonts`
+  (Instrument Serif, Instrument Sans, and IBM Plex Mono, all under the Open Font License). A pick, an activity, or a single role marked `print:false` in `data.js` shows on
+  the page and stays off the PDF. After adding anything, check that the print still fits one page, that its text
+  copies out in order, and that no Helvetica, Georgia, or Menlo is in the PDF, which means a font loaded too late.
 - `#/archive` holds presentations and coursework by semester. The old `#projects`, `#about`, and similar hashes still resolve.
 - Light paper by default, warm dark when the system asks for it, and a toggle in the header that remembers the choice.
 

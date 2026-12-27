@@ -604,8 +604,15 @@ strong { font-weight: 600; }
 }
 
 /* ---------- print: the résumé's .sheet is the PDF ---------- */
+/* Fixed-weight copies of the site's fonts. A variable font prints as loose shapes, and
+   a print that can't reach Google Fonts used to fall back to Helvetica. */
+@font-face { font-family: 'Sheet Sans'; font-weight: 400; src: url(assets/fonts/instrument-sans-400.woff2) format('woff2'); }
+@font-face { font-family: 'Sheet Sans'; font-weight: 600; src: url(assets/fonts/instrument-sans-600.woff2) format('woff2'); }
+@font-face { font-family: 'Sheet Serif'; src: url(assets/fonts/instrument-serif.woff2) format('woff2'); }
+@font-face { font-family: 'Sheet Serif'; font-style: italic; src: url(assets/fonts/instrument-serif-italic.woff2) format('woff2'); }
+@font-face { font-family: 'Sheet Mono'; src: url(assets/fonts/ibm-plex-mono.woff2) format('woff2'); }
 @media print {
-  @page { size: letter; margin: 0.45in 0.55in; }
+  @page { size: letter; margin: 0.46in 0.55in 0.36in; }
   /* beats both dark-theme selectors, so a printed page is always on paper */
   :root, :root[data-theme="dark"], :root:not([data-theme="light"]) {
     --paper: #fff; --paper-2: #fff; --paper-3: #fff;
@@ -622,25 +629,34 @@ strong { font-weight: 600; }
   [data-reveal] { opacity: 1 !important; transform: none !important; }
   a { color: inherit; }
 
-  /* One traditional page. Nothing in it is positioned or laid out in a grid, because
-     either one takes a line out of reading order for software that parses the PDF.
-     No ligatures, so "Officer" is seven letters and not one ffi glyph. Helvetica and not
-     Helvetica Neue, whose bold comes out of the PDF with every word on its own line. */
-  .sheet { font-family: Helvetica, Arial, sans-serif; font-size: 9.3pt; line-height: 1.36; color: var(--ink); font-variant-ligatures: none; font-feature-settings: 'kern'; }
-  .sheet header { text-align: center; }
-  .sheet h1 { font-family: 'Iowan Old Style', Georgia, serif; font-weight: 400; font-size: 23pt; line-height: 1.05; }
-  .sh-contact { margin-top: 4px; font-size: 8.9pt; color: var(--ink-2); }
-  .sh-contact i { margin-inline: 4px; font-style: normal; color: var(--muted); }
-  .sh-lede { margin-top: 7px; text-align: left; }
-  .sheet h2 { margin-top: 8px; padding-bottom: 1px; border-bottom: 1px solid var(--accent); font-family: 'Iowan Old Style', Georgia, serif; font-weight: 400; font-size: 12pt; line-height: 1.2; color: var(--accent); break-after: avoid; }
-  .sh-item { margin-top: 5px; break-inside: avoid; }
-  .sh-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
-  .sheet h3 { font-size: 9.8pt; font-weight: 700; line-height: 1.3; }
-  .sheet h3 span { font-weight: 400; color: var(--ink-2); }
-  .sheet time { flex: none; font-size: 8.9pt; color: var(--muted); }
-  .sheet ul { padding-left: 17px; list-style: disc outside; }
-  .sh-line { margin-top: 1px; }
-  .sheet h2 + .sh-line { margin-top: 4px; }
+  /* One page in the site's type: Serif for names, Sans for reading, Mono for dates and
+     tools. The section names hang in a left margin so the lines stay short enough to read.
+     Everything sits in reading order for software that parses the PDF, and ligatures are
+     off so "Officer" is seven letters and not one ffi glyph. */
+  .sheet { font: 400 8.75pt/1.4 'Sheet Sans', Helvetica, Arial, sans-serif; color: var(--ink-2); }
+  /* !important because every `font` shorthand below turns ligatures back on */
+  .sheet, .sheet * { font-variant-ligatures: none !important; }
+  .sheet h1 { font: 400 47pt/0.88 'Sheet Serif', Georgia, serif; letter-spacing: -0.022em; color: var(--ink); margin-left: -2pt; }
+  .sh-tag { margin-top: 9pt; font: italic 400 16.5pt/1.1 'Sheet Serif', Georgia, serif; color: var(--accent); }
+  .sh-lede { margin-top: 5pt; font-size: 9.2pt; }
+  .sh-contact { display: flex; justify-content: space-between; margin-top: 9pt; padding-block: 5pt 6pt; border-top: 0.75pt solid var(--ink); font: 400 7.1pt/1.3 'Sheet Mono', Menlo, monospace; color: var(--ink); }
+  .sheet section { display: grid; grid-template-columns: 68pt minmax(0, 1fr); column-gap: 12pt; padding: 0; }
+  .sh-body { margin-top: 5pt; padding-block: 6.5pt 2pt; border-top: 0.5pt solid var(--rule-2); }
+  /* level with the rule and not the first title, or a parser reads the two as one line */
+  .sheet h2 { font: 400 15pt/0.8 'Sheet Serif', Georgia, serif; color: var(--accent); }
+  .sh-item + .sh-item { margin-top: 6.5pt; }
+  .sh-top { display: flex; align-items: baseline; gap: 6pt; }
+  .sheet h3 { font: 600 9.6pt/1.3 'Sheet Sans', Helvetica, sans-serif; color: var(--ink); }
+  /* each app's icon hangs in the margin, so the names still line up */
+  .sheet h3 img { display: inline-block; width: 13pt; height: 13pt; margin: -4pt 6pt -4pt -19pt; border-radius: 3pt; object-fit: cover; vertical-align: -1.6pt; }
+  .sh-org { font: italic 400 11pt/1.1 'Sheet Serif', Georgia, serif; color: var(--ink-2); }
+  .sh-stack { font: 400 6.9pt/1.3 'Sheet Mono', Menlo, monospace; color: var(--muted); }
+  .sheet time { flex: none; margin-left: auto; font: 400 7.1pt/1.3 'Sheet Mono', Menlo, monospace; color: var(--muted); }
+  .sheet ul { margin-top: 1.5pt; padding-left: 9pt; list-style: disc outside; }
+  .sheet li::marker { color: var(--accent); font-size: 0.75em; }
+  .sh-line b { display: inline-block; font-weight: 600; color: var(--ink); }
+  .sh-skill b { width: 88pt; }
+  .sh-line:not(.sh-skill) b { margin-right: 4pt; }
 }
 
 /* ---------- project page ---------- */
