@@ -54,7 +54,7 @@ window.siteData = {
       {label:"Beyond code", items:["Public relations","Video editing","Music production","Live commentary"]}
     ],
     liveSignals:{
-      currentlyListening:"Brudda · Skrilla",
+      currentlyListening:"Tour · SyWavy",
       listeningLabel:"last played",
       recentlyWatched:"Deck the Halls · ★★½",
       currentlyInto:"Human behavior systems, interactive storytelling, and audio tooling"
