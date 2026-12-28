@@ -54,7 +54,7 @@ window.siteData = {
       {label:"Beyond code", print:false, items:["Public relations","Music production","Live commentary"]}
     ],
     liveSignals:{
-      currentlyListening:"Tour · SyWavy",
+      currentlyListening:"droptopbitch · lilspirit",
       listeningLabel:"last played",
       recentlyWatched:"Deck the Halls · ★★½",
       currentlyInto:"Human behavior systems, interactive storytelling, and audio tooling"
