@@ -54,8 +54,8 @@ window.siteData = {
       {label:"Beyond code", print:false, items:["Public relations","Music production","Live commentary"]}
     ],
     liveSignals:{
-      currentlyListening:"Sinking Feeling · Waterflame",
-      listeningLabel:"listening",
+      currentlyListening:"Escape From LA · The Weeknd",
+      listeningLabel:"last played",
       recentlyWatched:"Deck the Halls · ★★½",
       currentlyInto:"Human behavior systems, interactive storytelling, and audio tooling"
     },
