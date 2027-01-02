@@ -54,8 +54,8 @@ window.siteData = {
       {label:"Beyond code", print:false, items:["Public relations","Music production","Live commentary"]}
     ],
     liveSignals:{
-      currentlyListening:"We Don't Care · Kanye West",
-      listeningLabel:"last played",
+      currentlyListening:"Hi Roller · Lil Uzi Vert",
+      listeningLabel:"listening",
       recentlyWatched:"Deck the Halls · ★★½",
       currentlyInto:"Human behavior systems, interactive storytelling, and audio tooling"
     },
